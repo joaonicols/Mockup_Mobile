@@ -1,17 +1,55 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { Button } from '@react-navigation/elements';
+import { TextInput, Button, Card } from 'react-native-paper';
 
-export default props => {
-  const navigation = useNavigation();
+
+export default function Login() {
+  const [email, setEmail] = React.useState('');
+  const [senha, setSenha] = React.useState('');
 
   return (
     <View style={styles.container}>
-      <Text style={styles.txtFonte}>Login</Text>
-      <TouchableOpacity>
-        <Text>Entrar</Text>
-      </TouchableOpacity>
+      <Card style={styles.card}>
+        <Card.Content>
+          <Text style={styles.titulo}>Login</Text>
+
+          <TextInput
+            label="Email"
+            placeholder="Digite seu email"
+            value={email}
+            onChangeText={setEmail}
+            mode="outlined"
+            style={styles.input}
+          />
+
+          <TextInput
+            label="Senha"
+            placeholder="Digite sua senha"
+            value={senha}
+            onChangeText={setSenha}
+            mode="outlined"
+            secureTextEntry
+            style={styles.input}
+          />
+
+          <TouchableOpacity>
+            <Text style={styles.linkEsqueceu}>Esqueceu sua senha?</Text>
+          </TouchableOpacity>
+
+          <Button
+            style={styles.botao}
+          >
+            Entrar
+          </Button>
+
+          <TouchableOpacity>
+            <Text style={styles.linkCadastro}>
+              Não tem uma conta? <Text style={styles.negrito}>Cadastre-se</Text>
+            </Text>
+          </TouchableOpacity>
+        </Card.Content>
+      </Card>
     </View>
   );
 };
@@ -21,8 +59,42 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: '#f2f2f2',
+    paddingHorizontal: 20,
   },
-  txtFonte: {
-    fontSize: 30,
+  card: {
+    width: '100%',
+    maxWidth: 380,
+    paddingVertical: 10,
+    borderRadius: 12,
+    elevation: 5,
+  },
+  titulo: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginBottom: 25,
+  },
+  input: {
+    width: '100%',
+    marginBottom: 15,
+  },
+  botao: {
+    marginTop: 10,
+    paddingVertical: 5,
+  },
+  linkEsqueceu: {
+    textAlign: 'right',
+    color: '#007bff',
+    marginBottom: 10,
+  },
+  linkCadastro: {
+    marginTop: 20,
+    textAlign: 'center',
+    color: '#333',
+  },
+  negrito: {
+    fontWeight: 'bold',
+    color: '#007bff',
   },
 });

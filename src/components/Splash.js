@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Button } from '@react-navigation/elements';
 import { NavigationContainer } from '@react-navigation/native';
@@ -9,7 +9,11 @@ export default props => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.txtFonte}>Splash</Text>
+      <Image
+        source={require('../assets/logo_corinthians.png')}
+        style={styles.logo}
+      />
+      <Text style={styles.txtFonte}>SCCP</Text>
       <Button onPressIn={() => navigation.navigate('Login')}>
         Ir para o Login
       </Button>
@@ -26,5 +30,13 @@ const styles = StyleSheet.create({
 
   txtFonte: {
     fontSize: 30,
+    paddingBottom: 10,
+  },
+
+  logo: {
+    width: 150,
+    height: 150,
+    marginBottom: 20, // espaço entre imagem e texto
+    marginTop: -50, // sobe a imagem um pouco
   },
 });
