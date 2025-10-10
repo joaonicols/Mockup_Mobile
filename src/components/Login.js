@@ -3,7 +3,6 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { TextInput, Button, Card } from 'react-native-paper';
 
-
 export default function Login() {
   const [email, setEmail] = React.useState('');
   const [senha, setSenha] = React.useState('');
@@ -15,8 +14,11 @@ export default function Login() {
           <Text style={styles.titulo}>Login</Text>
 
           <TextInput
-            label="Email"
+            label="Email:"
             placeholder="Digite seu email"
+            left={<TextInput.Icon icon="email" />}
+            right={<TextInput.Icon icon="close-circle-outline" />}
+            maxLength={100}
             value={email}
             onChangeText={setEmail}
             mode="outlined"
@@ -24,8 +26,11 @@ export default function Login() {
           />
 
           <TextInput
-            label="Senha"
+            label="Senha:"
             placeholder="Digite sua senha"
+            left={<TextInput.Icon icon="lock" />}
+            right={<TextInput.Icon icon="eye" />}
+            maxLength={100}
             value={senha}
             onChangeText={setSenha}
             mode="outlined"
@@ -37,11 +42,9 @@ export default function Login() {
             <Text style={styles.linkEsqueceu}>Esqueceu sua senha?</Text>
           </TouchableOpacity>
 
-          <Button
-            style={styles.botao}
-          >
-            Entrar
-          </Button>
+          <TouchableOpacity style={styles.botaoEntrar}>
+            <Text style={styles.textoBotao}>Entrar</Text>
+          </TouchableOpacity>
 
           <TouchableOpacity>
             <Text style={styles.linkCadastro}>
@@ -52,7 +55,7 @@ export default function Login() {
       </Card>
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
@@ -79,9 +82,19 @@ const styles = StyleSheet.create({
     width: '100%',
     marginBottom: 15,
   },
-  botao: {
+  botaoEntrar: {
+    backgroundColor: '#007bff',
+    paddingVertical: 12,
+    width: '100%',
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
     marginTop: 10,
-    paddingVertical: 5,
+  },
+  textoBotao: {
+    color: '#fff',
+    fontSize: 18,
+    fontWeight: 'bold',
   },
   linkEsqueceu: {
     textAlign: 'right',
